@@ -35,17 +35,9 @@
 <main id="top">
 
   <section class="hero">
-    <svg class="photons" aria-hidden="true"></svg>
-    <div class="wrap">
-      <img class="portrait" src="images/web/portrait.webp" width="942" height="1008" alt="Portrait of Pranati Jana">
-      <div class="intro">
-        <h1>Pranati Jana</h1>
-        <p class="lead">Particle physicist with a Ph.D. in Experimental High Energy Physics from IIT Madras, as part of the CMS Collaboration at CERN.</p>
-        <div class="actions">
-          <a class="btn" href="images/CV_PranatiJana.pdf">Read my CV</a>
-          <a class="btn quiet" href="mailto:tukupranati@gmail.com">Email me</a>
-        </div>
-      </div>
+    <div class="hero-overlay">
+      <h1>Pranati Jana</h1>
+      <p>Ph.D. in Experimental High Energy Physics<br>IIT Madras | CMS Collaboration, CERN</p>
     </div>
   </section>
 
@@ -70,15 +62,28 @@
 
   <section id="research" class="section">
     <div class="wrap">
-      <h2>Research</h2>
+      <div class="research-head">
+        <h2>Research</h2>
+        <div class="steps topic-steps needs-js">
+          <button class="prev" aria-label="Previous research topic"><svg viewBox="0 0 18 18"><path d="M12 2 5 9l7 7"/></svg></button>
+          <span class="count" aria-live="polite">Topic 1 of 5</span>
+          <button class="next" aria-label="Next research topic"><svg viewBox="0 0 18 18"><path d="m6 2 7 7-7 7"/></svg></button>
+        </div>
+      </div>
 
-      <div class="field">
-        <h3>Physics analysis</h3>
+      <!-- One small box per research topic. Each box opens the matching article below. -->
+      <div class="topics needs-js" role="tablist" aria-label="Research topics">
+        <button role="tab" id="tab-lbl" aria-controls="topic-lbl" aria-selected="true"><span class="pic"><img src="images/web/Analysis10.webp" alt=""></span><span class="kind">Physics analysis</span><strong>Light-by-light scattering</strong></button>
+        <button role="tab" id="tab-tau" aria-controls="topic-tau" aria-selected="false"><span class="pic"><img src="images/web/Analysis23.webp" alt=""></span><span class="kind">Physics analysis</span><strong>Tau magnetic moment</strong></button>
+        <button role="tab" id="tab-xexe" aria-controls="topic-xexe" aria-selected="false"><span class="pic"><img src="images/web/Analysis33.webp" alt=""></span><span class="kind">Physics analysis</span><strong>Xenon run luminosity</strong></button>
+        <button role="tab" id="tab-malta" aria-controls="topic-malta" aria-selected="false"><span class="pic"><img src="images/web/MALTA13.webp" alt=""></span><span class="kind">Detector hardware</span><strong>MALTA2 silicon sensors</strong></button>
+        <button role="tab" id="tab-ml" aria-controls="topic-ml" aria-selected="false"><span class="pic"><svg viewBox="0 0 140 100" aria-hidden="true"><g stroke="#8fa6d6" stroke-width="1.5"><path d="M25 25L70 14"/><path d="M25 25L70 38"/><path d="M25 25L70 62"/><path d="M25 25L70 86"/><path d="M25 50L70 14"/><path d="M25 50L70 38"/><path d="M25 50L70 62"/><path d="M25 50L70 86"/><path d="M25 75L70 14"/><path d="M25 75L70 38"/><path d="M25 75L70 62"/><path d="M25 75L70 86"/><path d="M70 14L115 35"/><path d="M70 14L115 65"/><path d="M70 38L115 35"/><path d="M70 38L115 65"/><path d="M70 62L115 35"/><path d="M70 62L115 65"/><path d="M70 86L115 35"/><path d="M70 86L115 65"/></g><g fill="#1b3a8f"><circle cx="25" cy="25" r="6"/><circle cx="25" cy="50" r="6"/><circle cx="25" cy="75" r="6"/><circle cx="70" cy="14" r="6"/><circle cx="70" cy="38" r="6"/><circle cx="70" cy="62" r="6"/><circle cx="70" cy="86" r="6"/><circle cx="115" cy="35" r="6"/><circle cx="115" cy="65" r="6"/></g></svg></span><span class="kind">Machine learning</span><strong>Machine learning for CMS</strong></button>
+      </div>
 
-        <article class="project">
+      <article role="tabpanel" id="topic-lbl" aria-labelledby="tab-lbl" class="project">
           <div>
-            <h4>Light-by-light scattering, the Breit-Wheeler process and a search for axion-like particles</h4>
-            <p>When two lead ions pass close by without touching, the photons around them can collide. In light-by-light scattering, two photons go in and two come out, as drawn at the top of this page.</p>
+            <h3>Light-by-light scattering, the Breit-Wheeler process and a search for axion-like particles</h3>
+            <p>When two lead ions pass close by without touching, the photons around them can collide. In light-by-light scattering, two photons go in and two come out.</p>
             <p>My work on this measurement, in ultraperipheral PbPb collisions at 5.02 TeV, centred on low-energy photons and electrons: how to identify them, reconstruct them and correct their energy.</p>
           </div>
           <figure class="viewer" data-figures="lbl">
@@ -94,9 +99,9 @@
           </figure>
         </article>
 
-        <article class="project">
+      <article role="tabpanel" id="topic-tau" aria-labelledby="tab-tau" class="project">
           <div>
-            <h4>Anomalous magnetic moment of the tau lepton</h4>
+            <h3>Anomalous magnetic moment of the tau lepton</h3>
             <p>Measured using ultraperipheral PbPb data at 5.02 TeV collected by CMS, with four ditau decay channels. I mainly worked on the electron+muon channel.</p>
           </div>
           <figure class="viewer" data-figures="tau">
@@ -112,9 +117,9 @@
           </figure>
         </article>
 
-        <article class="project">
+      <article role="tabpanel" id="topic-xexe" aria-labelledby="tab-xexe" class="project">
           <div>
-            <h4>Luminosity calibration of the 2017 xenon run</h4>
+            <h3>Luminosity calibration of the 2017 xenon run</h3>
             <p>Luminosity calibration for CMS during the 2017 XeXe collisions at 5.44 TeV, plus a check that the different luminometers agree with each other.</p>
           </div>
           <figure class="viewer" data-figures="xexe">
@@ -129,13 +134,10 @@
             </div>
           </figure>
         </article>
-      </div>
 
-      <div class="field">
-        <h3>Detector hardware</h3>
-        <article class="project">
+      <article role="tabpanel" id="topic-malta" aria-labelledby="tab-malta" class="project">
           <div>
-            <h4>MALTA2 silicon sensors</h4>
+            <h3>MALTA2 silicon sensors</h3>
             <p>Silicon detector R&amp;D for future high-energy physics experiments: MALTA2 characterization, radiation hardness studies, and test beam campaigns at CERN SPS.</p>
           </div>
           <figure class="viewer" data-figures="malta">
@@ -150,18 +152,14 @@
             </div>
           </figure>
         </article>
-      </div>
 
-      <div class="field">
-        <h3>Machine learning</h3>
-        <article class="project text-only">
+      <article role="tabpanel" id="topic-ml" aria-labelledby="tab-ml" class="project text-only">
           <!-- Add more about the machine learning project here -->
           <div>
-            <h4>Machine learning for CMS</h4>
+            <h3>Machine learning for CMS</h3>
             <p>I worked on a machine learning project during the Fermilab LPC Guest &amp; Visitor Program (September 2025 to February 2026), alongside sensor testing and software development for the CMS Outer Tracker Upgrade.</p>
           </div>
         </article>
-      </div>
     </div>
   </section>
 

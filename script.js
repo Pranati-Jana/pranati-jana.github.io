@@ -71,6 +71,32 @@ document.querySelectorAll(".viewer").forEach(v => {
   count.textContent = "1 of " + figs.length;
 });
 
+// Research topics: small boxes and arrows that open one topic at a time
+const tabs = [...document.querySelectorAll(".topics button")];
+const topicSteps = document.querySelector(".topic-steps");
+let topic = 0;
+function openTopic(n) {
+  topic = (n + tabs.length) % tabs.length;
+  tabs.forEach((t, k) => {
+    t.setAttribute("aria-selected", k === topic);
+    t.tabIndex = k === topic ? 0 : -1;
+    document.getElementById(t.getAttribute("aria-controls")).classList.toggle("open", k === topic);
+  });
+  topicSteps.querySelector(".count").textContent = "Topic " + (topic + 1) + " of " + tabs.length;
+  const row = tabs[topic].parentElement, t = tabs[topic]; // on phones, slide the row to the open box
+  row.scrollLeft = t.offsetLeft - row.offsetLeft - (row.clientWidth - t.offsetWidth) / 2;
+}
+tabs.forEach((t, k) => {
+  t.onclick = () => openTopic(k);
+  t.onkeydown = e => {
+    const move = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (move) { openTopic(topic + move); tabs[topic].focus(); }
+  };
+});
+topicSteps.querySelector(".prev").onclick = () => openTopic(topic - 1);
+topicSteps.querySelector(".next").onclick = () => openTopic(topic + 1);
+openTopic(0);
+
 // Enlarge any picture inside a .zoom button
 const box = document.querySelector("dialog");
 document.querySelectorAll(".zoom").forEach(b => b.onclick = () => {
@@ -91,28 +117,3 @@ document.querySelector(".another").onclick = () => {
   q = (q + 1) % quotes.length;
   quotes[q].classList.add("on");
 };
-
-// Hero: four photons attached to the corners of the portrait
-const hero = document.querySelector(".hero"), svg = document.querySelector(".photons");
-function wave(x1, y1, x2, y2) {
-  const len = Math.hypot(x2 - x1, y2 - y1), turns = Math.max(1, Math.round(len / 30));
-  const ux = (x2 - x1) / len, uy = (y2 - y1) / len, steps = turns * 16;
-  let d = "";
-  for (let s = 0; s <= steps; s++) {
-    const t = s / steps, a = 8 * Math.sin(t * turns * 2 * Math.PI);
-    d += (s ? "L" : "M") + (x1 + ux * len * t - uy * a).toFixed(1) + " " + (y1 + uy * len * t + ux * a).toFixed(1);
-  }
-  return d;
-}
-function photons(play) {
-  const h = hero.getBoundingClientRect(), p = document.querySelector(".portrait").getBoundingClientRect();
-  const l = p.left - h.left + 2, r = p.right - h.left - 2, t = p.top - h.top + 2, b = p.bottom - h.top - 2;
-  const wide = innerWidth > 900, up = wide ? 48 : 14, W = h.width;
-  const lines = [[-10, t - up, l, t, "in"], [-10, b + up, l, b, "in"], [r, t, W + 10, t - up, "out"], [r, b, W + 10, b + up, "out"]];
-  svg.innerHTML = lines.map(c => `<path pathLength="1" class="${c[4]}" d="${wave(...c)}"/>`).join("");
-  svg.classList.toggle("play", play);
-}
-photons(true);
-let width = innerWidth;
-addEventListener("resize", () => { if (innerWidth !== width) { width = innerWidth; photons(false); } });
-document.fonts.ready.then(() => photons(true));
