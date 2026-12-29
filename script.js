@@ -108,6 +108,47 @@ document.querySelectorAll(".zoom").forEach(b => b.onclick = () => {
 });
 box.onclick = e => { if (e.target === box) box.close(); };
 
+// Paintings: one row that moves on by itself and loops for ever
+const PAINTING_SECONDS = 3; // time between moves
+const wall = document.querySelector(".wall"), track = wall.querySelector(".track");
+const paintSteps = document.querySelector(".paint-steps");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let paused = calm, resting = false, sliding = null;
+function slide(dir) {
+  if (sliding) return;
+  const gap = parseFloat(getComputedStyle(track).columnGap);
+  if (dir < 0) track.prepend(track.lastElementChild);
+  const move = "translateX(" + -(track.firstElementChild.offsetWidth + gap) + "px)";
+  sliding = track.animate(
+    { transform: dir > 0 ? ["none", move] : [move, "none"] },
+    { duration: calm ? 0 : 800, easing: "ease-in-out" }
+  );
+  sliding.onfinish = () => {
+    if (dir > 0) track.append(track.firstElementChild);
+    sliding = null;
+  };
+}
+function setPaused(on) {
+  paused = on;
+  paintSteps.classList.toggle("paused", on);
+  paintSteps.querySelector(".pause").setAttribute("aria-label", on ? "Play the paintings" : "Pause the paintings");
+}
+setPaused(paused);
+paintSteps.querySelector(".prev").onclick = () => slide(-1);
+paintSteps.querySelector(".next").onclick = () => slide(1);
+paintSteps.querySelector(".pause").onclick = () => setPaused(!paused);
+wall.onmouseenter = () => resting = true; // hold still while someone is looking
+wall.onmouseleave = () => resting = false;
+let touchX = 0;
+wall.addEventListener("touchstart", e => touchX = e.touches[0].clientX, { passive: true });
+wall.addEventListener("touchend", e => {
+  const dx = e.changedTouches[0].clientX - touchX;
+  if (Math.abs(dx) > 40) slide(dx < 0 ? 1 : -1);
+});
+setInterval(() => {
+  if (!paused && !resting && !box.open && !document.hidden && !track.contains(document.activeElement)) slide(1);
+}, PAINTING_SECONDS * 1000);
+
 // Quotes
 const quotes = [...document.querySelectorAll(".quote-slide")];
 let q = 0;
