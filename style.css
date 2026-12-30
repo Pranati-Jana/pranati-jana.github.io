@@ -39,7 +39,7 @@ ul{list-style:none}
 .top ul{display:flex;gap:clamp(14px,2.6vw,34px)}
 
 /* Hero: full-width photo with the name over it */
-.hero{position:relative;height:160vh;margin-top:-68px;background:url(images/pj1.jpg) center 35%/cover no-repeat;display:flex;justify-content:flex-end;align-items:center;padding-right:3%}
+.hero{position:relative;height:calc(100vh - 68px);min-height:460px;background:url(images/web/hero.jpg) 45% 40%/cover no-repeat;display:flex;justify-content:flex-end;align-items:center;padding-right:3%}
 .hero::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.25)}
 .hero-overlay{position:relative;color:#fff;max-width:500px}
 .hero h1{color:#fff;font-size:76px;line-height:1.1;margin-bottom:20px}
@@ -149,8 +149,9 @@ dialog::backdrop{background:rgba(14,28,72,.86)}
 dialog img{max-height:calc(96vh - 110px);width:auto;margin-inline:auto}
 dialog div{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:12px}
 
+@media(max-width:1200px){.hero{background-position:62% 40%}}
 @media(max-width:900px){
-  .hero{height:auto;aspect-ratio:4/5;max-height:92vh;width:100%;margin-top:0;background-position:center 60%;justify-content:flex-start;align-items:flex-end;padding:0 var(--pad) 28px}
+  .hero{height:auto;aspect-ratio:4/5;min-height:0;max-height:92vh;width:100%;background-image:url(images/pj1.jpg);background-position:center 60%;justify-content:flex-start;align-items:flex-end;padding:0 var(--pad) 28px}
   .hero::before{background:linear-gradient(rgba(0,0,0,.08) 45%,rgba(0,0,0,.78) 82%)}
   .hero h1{font-size:46px;margin-bottom:8px}
   .hero p{font-size:clamp(17px,4.9vw,26px);line-height:1.35}
